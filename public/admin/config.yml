@@ -497,7 +497,7 @@ collections:
                 widget: string
               - label: Parking Info
                 name: parkingInfo
-                widget: text
+                widget: markdown
           - label: "Image Divider"
             name: imageDivider
             widget: object
