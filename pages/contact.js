@@ -286,7 +286,7 @@ export default function Contact({ siteData, contact }) {
                 className={`${styles.contactInfoSection} ${styles.dingusDotRelative}`}
               >
                 <IFrame
-                  url="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2689.6162509396745!2d-122.19616678423552!3d47.61415107918512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54906c89d25fcd9b%3A0x2b68c721fc3f0f59!2sAuxano+Advisors%2C+LLC!5e0!3m2!1sen!2sus!4v1533505977008"
+                  url="https://www.google.com/maps?q=500%20108th%20Ave%20NE,%20Suite%202300,%20Bellevue,%20WA%2098004&output=embed"
                   width="100%"
                   position="relative"
                   frameBorder="0"
@@ -294,11 +294,11 @@ export default function Contact({ siteData, contact }) {
                   style={{ border: 0 }}
                 />
                 <p className={styles.mapLinks}>
-                  <Link href="https://goo.gl/maps/y3WodKyfL7w">
+                  <Link href="https://www.google.com/maps/search/?api=1&query=500%20108th%20Ave%20NE,%20Suite%202300,%20Bellevue,%20WA%2098004">
                     Open in Google Maps
                   </Link>
                   <br />
-                  <Link href="https://maps.apple.com/?address=10900%20NE%204th%20St,%20Unit%201950,%20Bellevue,%20WA%20%2098004,%20United%20States&auid=4419463368018388351&ll=47.614058,-122.194218&lsp=9902&q=Auxano%20Advisors&t=m">
+                  <Link href="https://maps.apple.com/?address=500%20108th%20Ave%20NE,%20Suite%202300,%20Bellevue,%20WA%2098004">
                     Open in Apple Maps
                   </Link>
                 </p>
