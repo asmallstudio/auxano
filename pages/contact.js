@@ -14,6 +14,7 @@ import DefaultTextArea from "components/ui/defaultTextArea/DefaultTextArea";
 import PrimaryButton from "components/ui/primaryButton/PrimaryButton";
 import IFrame from "react-iframe";
 import SubscribeSection from "components/ui/subscribeSection/SubscribeSection";
+import ReactMarkdown from "react-markdown";
 
 const _encode = (data) => {
   return Object.keys(data)
@@ -276,9 +277,10 @@ export default function Contact({ siteData, contact }) {
                   </p>
                 </div>
               </address>
-              <p className={styles.contactInfoSection}>
-                {contact.info.parkingInfo}
-              </p>
+         
+                  <div className={styles.contactInfoSection}>
+                    <ReactMarkdown>{contact.info.parkingInfo}</ReactMarkdown>
+                  </div>              
               <section className={`col-xs-12 ${styles.mapSection}`} />
               <div
                 className={`${styles.contactInfoSection} ${styles.dingusDotRelative}`}
