@@ -1,0 +1,58 @@
+.popup {
+  width: min(34rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-top: 6px solid var(--casablanca);
+  border-radius: 0.75rem;
+  background-color: var(--white);
+
+  // Custom properties don't reach ::backdrop in older browsers.
+  &::backdrop {
+    background-color: rgb(30 22 70 / 60%);
+  }
+}
+
+.content {
+  position: relative;
+  padding: 2.5rem var(--space-l3) var(--space-l3);
+  text-align: center;
+
+  h2 {
+    margin: 0 0 var(--space-l2);
+    color: var(--gigas);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 var(--space-l2);
+  }
+}
+
+.address {
+  margin: 0 0 var(--space-l2);
+  color: var(--black);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.content .signature {
+  margin-bottom: 0;
+  color: var(--gigas);
+  font-weight: 700;
+}
+
+.close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--black);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
