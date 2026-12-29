@@ -8,6 +8,7 @@ import Banner from "components/banner/Banner";
 import Header from "components/header/Header";
 import Footer from "components/footer/Footer";
 import CoverSheet from "components/ui/coverSheet/CoverSheet";
+import OfficeMovePopup from "components/officeMovePopup/OfficeMovePopup";
 
 import constants from "lib/constants.json";
 import siteData from "data/pages/siteData.json";
@@ -189,6 +190,9 @@ export default function App({ Component, pageProps }) {
           </div>
         </div>
       ) : null}
+
+      {/* Waits its turn if the Olson welcome message is showing */}
+      {showOlsonModal ? null : <OfficeMovePopup siteData={siteData} />}
 
       {doNotShowCover ? null : <CoverSheet siteData={siteData} />}
       <Banner siteData={siteData} />
