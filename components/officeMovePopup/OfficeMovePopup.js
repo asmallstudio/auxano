@@ -4,24 +4,16 @@ import styles from "./officeMovePopup.module.scss";
 
 // Last day the popup shows (visitor's local time).
 const LAST_DAY = "2027-03-31";
-// Change v1 to v2 to show the popup again to people who already closed it.
-const STORAGE_KEY = "officeMovePopupDismissed-v1";
 const DELAY_MS = 1000;
 
-function wasDismissed() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === "true";
-  } catch (e) {
-    return false;
-  }
-}
-
+// Lives in _app.js, so it shows each time the site is loaded, but not again
+// while a visitor moves between pages.
 export default function OfficeMovePopup({ siteData }) {
   const dialogRef = React.useRef(null);
   const { line1, line2, city, state, zipcode } = siteData.companyInfo.address;
 
   React.useEffect(() => {
-    if (new Date() > new Date(`${LAST_DAY}T23:59:59`) || wasDismissed()) return;
+    if (new Date() > new Date(`${LAST_DAY}T23:59:59`)) return;
 
     const timer = setTimeout(() => {
       const dialog = dialogRef.current;
@@ -33,21 +25,11 @@ export default function OfficeMovePopup({ siteData }) {
 
   const close = () => dialogRef.current.close();
 
-  // Runs for every way of closing, including the Escape key.
-  function rememberDismissal() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, "true");
-    } catch (e) {
-      // Storage unavailable: the popup will show again next visit.
-    }
-  }
-
   return (
     <dialog
       ref={dialogRef}
       className={styles.popup}
       aria-labelledby="office-move-title"
-      onClose={rememberDismissal}
       onClick={(e) => {
         // The content fills the dialog, so this is a click on the backdrop.
         if (e.target === e.currentTarget) close();
